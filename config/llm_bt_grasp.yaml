@@ -1,0 +1,39 @@
+# LLM BT Grasp Configuration
+
+# Robot Configuration
+robot:
+  model: "m1013"
+  mode: "virtual"  # virtual or real
+  host: "127.0.0.1"
+  port: 12345
+
+# LLM Configuration
+llm:
+  model: "tiiuae/falcon-rw-1b"
+  max_tokens: 300
+  temperature: 0.7
+  hf_token: ""  # Set via environment variable HF_TOKEN
+
+# Object Detection Configuration
+detection:
+  camera_topic: "/camera/color/image_raw"
+  confidence_threshold: 0.1
+  use_owl_vit: true  # Use OWL-ViT if available, fallback to simple detection
+
+# Behavior Tree Configuration
+behavior_tree:
+  tick_rate: 2.0  # Hz
+  timeout: 15.0   # seconds
+
+# Speech Configuration
+speech:
+  wake_word: "hey robbie"
+  tts_rate: 150
+  listen_timeout: 5.0
+
+# Robot Control Configuration
+robot_control:
+  default_speed: 50.0
+  default_acceleration: 50.0
+  pre_grasp_offset: 0.1  # meters above object
+  place_offset: 0.05     # meters above target surface

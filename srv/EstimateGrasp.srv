@@ -1,0 +1,9 @@
+# Request
+float32[] bbox
+string object_name
+float32 depth
+---
+# Response
+geometry_msgs/Pose best_grasp_pose
+float32 confidence
+geometry_msgs/Pose[] candidate_poses

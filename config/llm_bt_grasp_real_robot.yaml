@@ -1,0 +1,67 @@
+# LLM BT Grasp Configuration for Real Robot with RealSense Camera
+
+# Robot Configuration
+# IMPORTANT: Configure these values for your robot setup
+robot:
+  model: "m1013"  # Change to your robot model (m1013, a0509, etc.)
+  mode: "real"    # real mode for actual robot
+  host: "YOUR_ROBOT_IP_HERE"  # TODO: Set your robot controller IP address (e.g., "192.168.1.100")
+  port: 12345     # Robot controller port (default: 12345)
+
+# LLM Configuration
+llm:
+  model: "tiiuae/falcon-rw-1b"
+  max_tokens: 300
+  temperature: 0.7
+  hf_token: ""  # Set via environment variable HF_TOKEN
+
+# Object Detection Configuration (RealSense Camera)
+detection:
+  camera_topic: "/camera/color/image_raw"  # RealSense color topic
+  depth_topic: "/camera/depth/image_rect_raw"  # RealSense depth topic
+  camera_info_topic: "/camera/color/camera_info"  # Camera calibration
+  confidence_threshold: 0.01
+  use_owl_vit: true  # Use OWL-ViT if available, fallback to simple detection
+  use_depth: true  # Use depth information for 3D positioning
+
+# Behavior Tree Configuration
+behavior_tree:
+  tick_rate: 2.0  # Hz
+  timeout: 30.0   # seconds (longer for real robot)
+
+# Speech Configuration
+speech:
+  wake_word: "hey robbie"
+  tts_rate: 150
+  listen_timeout: 5.0
+
+# Robot Control Configuration (Real Robot Settings)
+robot_control:
+  default_speed: 30.0  # Slower for safety
+  default_acceleration: 30.0  # Slower for safety
+  pre_grasp_offset: 0.05  # meters above object (smaller for precision)
+  place_offset: 0.02     # meters above target surface (smaller for precision)
+  max_joint_velocity: 0.5  # rad/s
+  max_joint_acceleration: 0.5  # rad/s²
+  safety_check: true  # Enable safety checks
+
+# RealSense Camera Configuration
+camera:
+  width: 640
+  height: 480
+  fps: 30
+  depth_scale: 0.001  # mm to meters
+  min_depth: 0.1      # meters
+  max_depth: 3.0      # meters
+
+# Safety Configuration
+safety:
+  workspace_limits:
+    x_min: -1.0
+    x_max: 1.0
+    y_min: -1.0
+    y_max: 1.0
+    z_min: 0.0
+    z_max: 1.5
+  emergency_stop: true
+  collision_detection: true

@@ -1,0 +1,9 @@
+# Request
+string query
+---
+# Response
+float32[] scores
+float32[] boxes
+float32[] centroids
+string[] object_names
+geometry_msgs/Point[] positions
